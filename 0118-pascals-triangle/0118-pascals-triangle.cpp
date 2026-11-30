@@ -1,20 +1,19 @@
 class Solution {
 public:
     vector<vector<int>> generate(int numRows) {
+      int n=numRows; 
       
-        vector<vector<int>> ans;
-
-        for (int i = 0; i < numRows; i++) {
-            vector<int> row;
-            int num = 1;
-
-            for (int k = 0; k <= i; k++) {
-                row.push_back(num);
-                num = num * (i - k) / (k + 1);
-            }
-            ans.push_back(row);
+    vector<vector<int>> v;
+     
+    for(int i=0;i<n;i++){
+        vector<int> rows;
+        long long res=1;
+        for(int j=0;j<=i;j++){
+            rows.push_back(res);
+            res=res*(i-j)/(j+1);
         }
-        return ans;
-    
+        v.push_back(rows);
+    }
+    return v;
     }
 };
